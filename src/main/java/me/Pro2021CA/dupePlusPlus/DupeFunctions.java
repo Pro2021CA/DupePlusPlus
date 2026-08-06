@@ -187,6 +187,9 @@ public class DupeFunctions {
 
     // check the permissions and maxdupe amount to make sure player can dupe this amount of times
     public static boolean canDupe(Player p, int dupeamount){
+        if(dupeamount < 0){
+            return false;
+        }
         if (dupeamount > MaxDupe.MaxDupe){
             for (int i = DupePlusPlus.plugin.getConfig().getInt("permissionmaxdupe"); i > 0; i--){
                 if (p.hasPermission("dupeplusplus.dupe." + i)){
