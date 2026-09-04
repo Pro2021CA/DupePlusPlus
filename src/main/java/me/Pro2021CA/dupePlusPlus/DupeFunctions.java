@@ -2,6 +2,7 @@ package me.Pro2021CA.dupePlusPlus;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.ShulkerBox;
@@ -174,11 +175,30 @@ public class DupeFunctions {
     public static boolean dupe(Player p, int i){
         for(int j = 0; j<i - 1; j++){
             ItemStack item = p.getInventory().getItemInMainHand();
-            if(!p.getInventory().addItem(item).isEmpty()){
+            if (DupePlusPlus.plugin.getConfig().getBoolean("dropitems")){
+                HashMap<Integer, ItemStack> items = p.getInventory().addItem(item);
+                if(items == null){
+                    continue;
+                }
+                for(ItemStack itemStack : items.values()){
+                    p.getWorld().dropItem(p.getLocation(), itemStack);
+                }
+            }
+            else if(!p.getInventory().addItem(item).isEmpty()){
                 return !DupePlusPlus.plugin.getConfig().getBoolean("inventoryfullmessage");
             }
         }
         ItemStack item = p.getInventory().getItemInMainHand();
+        if (DupePlusPlus.plugin.getConfig().getBoolean("dropitems")){
+            HashMap<Integer, ItemStack> items = p.getInventory().addItem(item);
+            if(items == null){
+                return true;
+            }
+            for(ItemStack itemStack : items.values()){
+                p.getWorld().dropItem(p.getLocation(), itemStack);
+            }
+            return true;
+        }
         if(!p.getInventory().addItem(item).isEmpty()){
             return !DupePlusPlus.plugin.getConfig().getBoolean("inventoryfullmessage");
         }

@@ -34,9 +34,10 @@ blacklist: true # whether it should use whitelist or blacklist
 #  ╱╱╱╱╱╱╱╰╯
 maxdupe: 1 # default max dupe
 permissionmaxdupe: 25 # the max number checked when checking for permissions to dupe more than the default max dupe
-inventoryfullmessage: true # whether the inventory full message should be send
+inventoryfullmessage: true # whether the inventory full message should be sent
 cooldown: 0 # cooldown between dupes (in seconds)
 allowheads: true # when set to false block all player heads from being duped
+dropitems: false # whether the /dupe command will drop any items if inventory is full
 
 
 
