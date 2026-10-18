@@ -37,7 +37,4 @@ permissionmaxdupe: 25 # the max number checked when checking for permissions to 
 inventoryfullmessage: true # whether the inventory full message should be send
 cooldown: 0 # cooldown between dupes (in seconds)
 allowheads: true # when set to false block all player heads from being duped
-
-
-
-# view all of these values with the /dupeconfig command
+dropitems: false # whether the /dupe command will drop any items if inventory is full

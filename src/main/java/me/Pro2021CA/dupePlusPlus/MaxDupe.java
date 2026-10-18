@@ -9,10 +9,8 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 public class MaxDupe implements CommandExecutor {
-    public static int MaxDupe;
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String @NotNull [] strings) {
-        MaxDupe = Integer.parseInt(strings[0]);
         DupePlusPlus.plugin.getConfig().set("maxdupe", Integer.parseInt(strings[0]));
         DupePlusPlus.plugin.saveConfig();
         if (commandSender instanceof Player p){

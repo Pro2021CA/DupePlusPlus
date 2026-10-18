@@ -1,0 +1,28 @@
+# variables:
+# <amount> - dupe amount (only in dupe messages) and maxdupe amount for when the player tries to dupe over the limit
+# <item> - the item that is added to blacklist/duped
+# <time> - time remaining on cooldown (only possible in cooldown-message)
+
+blacklist:
+  no-change-permission: "No permission to change blacklist, do /blacklist list to view blacklisted items"
+  no-arguments: "No arguments defined!"
+  air-blacklist: "You can't blacklist air!"
+  no-item-found: "No item found!"
+  already-blacklist: "<item> is already blacklisted!"
+  item-blacklisted: "<item> has been blacklisted!"
+  blacklist-remove: "<item> has been removed from the blacklist!"
+  not-blacklisted: "<item> is not blacklisted!"
+
+  added-enchants: "Added enchants of <item> to blacklist!"
+
+dupe:
+  blacklisted-item: "You can't dupe <item>"
+  air-dupe: "You can't dupe air, duh"
+  cooldown-message: "You're on cooldown for <time> seconds"
+  dupe-message: "You duped <item> <amount> times!"
+  inventory-full-message: "Your inventory is full!"
+  max-dupe-message: "You can only dupe <amount> times!"
+
+
+config:
+  reloaded: "Config has been reloaded!"

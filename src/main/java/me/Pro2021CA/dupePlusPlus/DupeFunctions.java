@@ -1,7 +1,5 @@
 package me.Pro2021CA.dupePlusPlus;
 
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.ShulkerBox;
@@ -19,12 +17,13 @@ import java.io.*;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 import static me.Pro2021CA.dupePlusPlus.Blacklist.blacklistedenchants;
 import static me.Pro2021CA.dupePlusPlus.Blacklist.blacklisteditems;
+import static me.Pro2021CA.dupePlusPlus.DupePlusPlus.plugin;
 
 public class DupeFunctions {
+
 
     public static HashMap<Player, Instant> cooldown;
 
@@ -62,7 +61,7 @@ public class DupeFunctions {
     }
 
     public static boolean headBlacklist(ItemStack item){
-        if(item.getType().equals(Material.PLAYER_HEAD) && !DupePlusPlus.plugin.getConfig().getBoolean("allowheads")){
+        if(item.getType().equals(Material.PLAYER_HEAD) && !plugin.getConfig().getBoolean("allowheads")){
             return true;
         }
         return false;
@@ -87,16 +86,16 @@ public class DupeFunctions {
 
     // check the pdc
     public static boolean hasPDC(ItemStack item){
-        if(!DupePlusPlus.plugin.getConfig().getBoolean("checkdata")){
+        if(!plugin.getConfig().getBoolean("checkdata")){
             return false;
         }
-        return item.getItemMeta().getPersistentDataContainer().has(new NamespacedKey(DupePlusPlus.plugin, "dupeable"));
+        return item.getItemMeta().getPersistentDataContainer().has(new NamespacedKey(plugin, "dupeable"));
     }
 
 
     // check the enchants
     public static boolean hasEnchants(ItemStack item){
-        if(!DupePlusPlus.plugin.getConfig().getBoolean("checkenchantments")){
+        if(!plugin.getConfig().getBoolean("checkenchantments")){
             return false;
         }
         if(blacklistedenchants == null){
@@ -174,21 +173,43 @@ public class DupeFunctions {
     public static boolean dupe(Player p, int i){
         for(int j = 0; j<i - 1; j++){
             ItemStack item = p.getInventory().getItemInMainHand();
-            if(!p.getInventory().addItem(item).isEmpty()){
-                return !DupePlusPlus.plugin.getConfig().getBoolean("inventoryfullmessage");
+            if (plugin.getConfig().getBoolean("dropitems")){
+                HashMap<Integer, ItemStack> items = p.getInventory().addItem(item);
+                if(items == null){
+                    continue;
+                }
+                for(ItemStack itemStack : items.values()){
+                    p.getWorld().dropItem(p.getLocation(), itemStack);
+                }
+            }
+            else if(!p.getInventory().addItem(item).isEmpty()){
+                return !plugin.getConfig().getBoolean("inventoryfullmessage");
             }
         }
         ItemStack item = p.getInventory().getItemInMainHand();
+        if (plugin.getConfig().getBoolean("dropitems")){
+            HashMap<Integer, ItemStack> items = p.getInventory().addItem(item);
+            if(items == null){
+                return true;
+            }
+            for(ItemStack itemStack : items.values()){
+                p.getWorld().dropItem(p.getLocation(), itemStack);
+            }
+            return true;
+        }
         if(!p.getInventory().addItem(item).isEmpty()){
-            return !DupePlusPlus.plugin.getConfig().getBoolean("inventoryfullmessage");
+            return !plugin.getConfig().getBoolean("inventoryfullmessage");
         }
         return true;
     }
 
     // check the permissions and maxdupe amount to make sure player can dupe this amount of times
     public static boolean canDupe(Player p, int dupeamount){
-        if (dupeamount > MaxDupe.MaxDupe){
-            for (int i = DupePlusPlus.plugin.getConfig().getInt("permissionmaxdupe"); i > 0; i--){
+        if (dupeamount < 0){
+            return false;
+        }
+        if (dupeamount > plugin.getConfig().getInt("maxdupe")){
+            for (int i = plugin.getConfig().getInt("permissionmaxdupe"); i > 0; i--){
                 if (p.hasPermission("dupeplusplus.dupe." + i)){
                     return i >= dupeamount;
                 }
@@ -199,16 +220,16 @@ public class DupeFunctions {
     }
 
     public static int maxDupeAmount(Player p){
-        for (int i = DupePlusPlus.plugin.getConfig().getInt("permissionmaxdupe"); i > 0; i--){
+        for (int i = plugin.getConfig().getInt("permissionmaxdupe"); i > 0; i--){
             if (p.hasPermission("dupeplusplus.dupe." + i)){
-                if(i > MaxDupe.MaxDupe){
+                if(i > plugin.getConfig().getInt("maxdupe")){
                     return i;
                 }else{
-                    return MaxDupe.MaxDupe;
+                    return plugin.getConfig().getInt("maxdupe");
                 }
             }
         }
-        return MaxDupe.MaxDupe;
+        return plugin.getConfig().getInt("maxdupe");
     }
 
 
@@ -265,6 +286,33 @@ public class DupeFunctions {
             config.save(file);
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    public static YamlConfiguration getMessages(){
+        File file = new File(plugin.getDataFolder(), "messages.yml");
+        return YamlConfiguration.loadConfiguration(file);
+    }
+
+
+    public static String getMessage(String value, Integer dupeamount, ItemStack item, Integer seconds){
+        String text = getMessages().getString(value);
+        if(dupeamount != null){
+            text = text.replace("<amount>", String.valueOf(dupeamount));
+        }if(item != null){
+            text = text.replace("<item>", getItemName(item));
+        }if(seconds != null){
+            text = text.replace("<time>", seconds.toString());
+        }
+
+        return text;
+    }
+
+    public static String getItemName(ItemStack item){
+        if(!item.getItemMeta().getItemName().isEmpty()){
+            return item.getAmount() + " of " + item.getType().toString().toLowerCase().replace("_", " ") + " named " + item.getItemMeta().getItemName();
+        }else{
+            return item.getAmount() + " of " + item.getType().toString().toLowerCase().replace("_", " ");
         }
     }
 }

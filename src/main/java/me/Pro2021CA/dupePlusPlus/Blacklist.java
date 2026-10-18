@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Set;
 
 import static me.Pro2021CA.dupePlusPlus.BlacklistGui.openBlacklistGui;
+import static me.Pro2021CA.dupePlusPlus.DupeFunctions.getMessage;
 
 public class Blacklist implements CommandExecutor {
     public static List<ItemStack> blacklisteditems;
@@ -28,7 +29,7 @@ public class Blacklist implements CommandExecutor {
 
             // check if argument is set
             if (strings.length == 0) {
-                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "No arguments defined"));
+                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.no-arguments", null, null, null)));
                 return true;
 
             // get list of blacklisted items
@@ -37,11 +38,11 @@ public class Blacklist implements CommandExecutor {
             // blacklist an item
             }else if (strings[0].equals("add")){
                 if(!p.hasPermission("dupeplusplus.edit")) {
-                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "No permission to change blacklist, do /blacklist list to view blacklisted items"));
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.no-change-permission", null, null, null)));
                     return true;
                 }
-                if (p.getInventory().getItemInMainHand().getType() == Material.AIR && strings.length != 2){
-                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "You cant blacklist air"));
+                if (p.getInventory().getItemInMainHand().getType() == Material.AIR && strings.length != 2) {
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.air-blacklist", null, null, null)));
                     return true;
                 }
 
@@ -51,7 +52,7 @@ public class Blacklist implements CommandExecutor {
                 }else{
                     material = Material.matchMaterial(strings[1].toUpperCase());
                     if(material == null){
-                        p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "No item found!"));
+                        p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.no-item-found", null, null, null)));
                         return true;
                     }
                 }
@@ -60,10 +61,10 @@ public class Blacklist implements CommandExecutor {
 
                 // check if it's already blacklisted
                 if (blacklisteditems.contains(item)){
-                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "this is already blacklisted"));
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.already-blacklist", null, p.getInventory().getItemInMainHand(), null)));
                     return true;
                 }
-                p.sendMessage(MiniMessage.miniMessage().deserialize( DupePlusPlus.plugin.getConfig().getString("prefix") + "Item Blacklisted!"));
+                p.sendMessage(MiniMessage.miniMessage().deserialize( DupePlusPlus.plugin.getConfig().getString("prefix") + getMessage("blacklist.item-blacklisted", null, p.getInventory().getItemInMainHand(), null)));
                 // blacklist the item
                 blacklisteditems.add(item);
                 DupeFunctions.getConfig().set("blacklisted items", blacklisteditems);
@@ -72,7 +73,7 @@ public class Blacklist implements CommandExecutor {
 
             }else if(strings[0].equals("remove")){
                 if(!p.hasPermission("dupeplusplus.edit")) {
-                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "No permission to change blacklist, do /blacklist list to view blacklisted items"));
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.no-change-permission", null, null, null)));
                     return true;
                 }
                 Material material;
@@ -81,9 +82,12 @@ public class Blacklist implements CommandExecutor {
                 }else{
                     material = Material.matchMaterial(strings[1].toUpperCase());
                     if(material == null){
-                        p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "No item found!"));
+                        p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.no-item-found", null, null, null)));
                         return true;
                     }
+                }
+                if(material == Material.AIR){
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.air-blacklist", null, null, null)));
                 }
                 ItemStack item = new ItemStack(material);
                 item.setLore(p.getInventory().getItemInMainHand().getLore());
@@ -93,16 +97,16 @@ public class Blacklist implements CommandExecutor {
                     blacklisteditems.remove(item);
                     DupeFunctions.getConfig().set("blacklisted items", blacklisteditems);
                     DupeFunctions.save();
-                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "Removed from blacklist"));
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.blacklist-remove", null, p.getInventory().getItemInMainHand(), null)));
                     return true;
                 }else{
-                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "This item is not blacklisted"));
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.not-blacklisted", null, p.getInventory().getItemInMainHand(), null)));
                     return true;
                 }
             }
             else if(strings[0].equals("enchants")){
                 if(!p.hasPermission("dupeplusplus.edit")) {
-                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "No permission to change blacklist, do /blacklist list to view blacklisted items"));
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.no-change-permission", null, null, null)));
                     return true;
                 }
                 if(blacklistedenchants == null){
@@ -125,14 +129,19 @@ public class Blacklist implements CommandExecutor {
                 blacklistedenchants.add(enchantments1);
                 DupeFunctions.getConfig().set("blacklisted enchants", blacklistedenchants);
                 DupeFunctions.save();
-                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "Added enchants of your item to the blacklist"));
+                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.added-enchants", null, p.getInventory().getItemInMainHand(), null)));
+            }
+            else if(strings[0].equals("reload")){
+                DupePlusPlus.plugin.reloadConfig();
+                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("config.reloaded", null, null, null)));
+                return true;
             }
             else{
                 if(!p.hasPermission("dupeplusplus.edit")) {
                     p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "usage: /blacklist <list>"));
                     return true;
                 }
-                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "usage: /blacklist <list/add/remove/enchants>"));
+                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + "usage: /blacklist <list/add/remove/enchants/reload>"));
             }
         }
         return true;

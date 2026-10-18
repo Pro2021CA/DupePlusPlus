@@ -1,15 +1,12 @@
 name: DupePlusPlus
-version: '4.5-SNAPSHOT'
+version: '4.8-SNAPSHOT'
 main: me.Pro2021CA.dupePlusPlus.DupePlusPlus
 api-version: '1.21'
 description: Adds the /dupe command to your server.
 author: Pro2021CA
 commands:
-  dupeconfig:
-    usage: /<command>
-    permission: dupeplusplus.dupeconfig
   blacklist:
-    usage: /<command> <list/add/remove/enchants>
+    usage: /<command> <list/add/remove/enchants/reload>
     permission: dupeplusplus.blacklist
   dupe:
     permission: dupeplusplus.dupe
@@ -31,3 +28,5 @@ permissions:
     description: allows you to blacklist one certain item by adding data to it
   dupeplusplus.dupe.<amount>:
     description: allows you to bypass the normal max dupe
+  dupeplusplus.notify:
+    description: receive notifications about updating

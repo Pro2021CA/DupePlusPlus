@@ -20,7 +20,7 @@ public class DupeCommand implements CommandExecutor {
 
             // check whether the player can dupe again
             if(isOnCooldown(p)){
-                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + "You're on cooldown for " + remainingCooldown(p) + " seconds"));
+                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + getMessage("dupe.cooldown-message", 0, p.getInventory().getItemInMainHand(), 0)));
                 return true;
             }
 
@@ -34,7 +34,7 @@ public class DupeCommand implements CommandExecutor {
 
             // make sure player is holding something
             if (p.getInventory().getItemInMainHand().getType() == Material.AIR){
-                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + "You can't dupe air, duh"));
+                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + getMessage("dupe.air-dupe", dupeamount, null, 0)));
                 return true;
             }
 
@@ -42,11 +42,11 @@ public class DupeCommand implements CommandExecutor {
             // check if item is blacklisted
             if(blacklisted(p.getInventory().getItemInMainHand())){
                 if(DupePlusPlus.plugin.getConfig().getBoolean("blacklist")){
-                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + "You can't dupe this item"));
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + getMessage("dupe.blacklisted-item", dupeamount, p.getInventory().getItemInMainHand(), 0)));
                     return true;
                 }
             }else if(!DupePlusPlus.plugin.getConfig().getBoolean("blacklist")){
-                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + "You can't dupe this item"));
+                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + getMessage("dupe.blacklisted-item", dupeamount, p.getInventory().getItemInMainHand(), 0)));
                 return true;
             }
 
@@ -55,10 +55,10 @@ public class DupeCommand implements CommandExecutor {
 
                 // dupe and send inventory full message if needed
                 if(dupe(p, dupeamount) == true){
-                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + "Duped " + dupeamount + " times"));
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + getMessage("dupe.dupe-message", dupeamount, p.getInventory().getItemInMainHand(), 0)));
 
                 }else{
-                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + "Not enough inventory space!"));
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + getMessage("dupe.inventory-full-message", dupeamount, p.getInventory().getItemInMainHand(), 0)));
                 }
 
 
@@ -67,7 +67,7 @@ public class DupeCommand implements CommandExecutor {
 
 
             }else{
-                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + "You can only dupe " + maxDupeAmount(p) + " times!"));
+                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + getMessage("dupe.max-dupe-message", maxDupeAmount(p), p.getInventory().getItemInMainHand(), 0)));
             }
         }return true;
     }
