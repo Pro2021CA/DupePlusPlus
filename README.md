@@ -32,7 +32,7 @@ The future of duping is here!
 - Configure the amount that players can dupe!
 - Able to blacklist enchants (ignores level)
 > [!TIP]
-> make sure to join my [discord](https://discord.gg/SGcaMcxhbW) to know when a new update releases!
+> make sure to join my [discord](https://discord.gg/D2nBxCeHyH) to know when a new update releases!
 
 > [!IMPORTANT]
 > Details:
