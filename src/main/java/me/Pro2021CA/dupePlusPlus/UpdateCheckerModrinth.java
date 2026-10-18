@@ -29,7 +29,6 @@ public class UpdateCheckerModrinth {
             JsonObject json = JsonParser.parseString(jsonText).getAsJsonArray().get(0).getAsJsonObject();
 
             String version = json.get("version_number").getAsString();
-            version = version.replace("-SNAPSHOT", "");
 
             if(version != DupePlusPlus.plugin.getPluginMeta().getVersion()){
                 return false;
