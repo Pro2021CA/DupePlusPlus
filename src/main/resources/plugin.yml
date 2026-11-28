@@ -1,8 +1,9 @@
 name: DupePlusPlus
-version: '4.8-SNAPSHOT'
+version: '4.9-SNAPSHOT'
 main: me.Pro2021CA.dupePlusPlus.DupePlusPlus
 api-version: '1.21'
 description: Adds the /dupe command to your server.
+folia-supported: true
 author: Pro2021CA
 commands:
   blacklist:

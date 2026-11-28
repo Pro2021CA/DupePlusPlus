@@ -88,6 +88,7 @@ public class Blacklist implements CommandExecutor {
                 }
                 if(material == Material.AIR){
                     p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.air-blacklist", null, null, null)));
+                    return true;
                 }
                 ItemStack item = new ItemStack(material);
                 item.setLore(p.getInventory().getItemInMainHand().getLore());

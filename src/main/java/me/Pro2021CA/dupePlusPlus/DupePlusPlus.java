@@ -6,6 +6,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,6 +42,12 @@ public final class DupePlusPlus extends JavaPlugin {
         Metrics metrics = new Metrics(this, pluginId);
 
         Bukkit.getPluginManager().registerEvents(new onJoinEvent(), this);
+
+        try {
+            UpdateCheckerModrinth.setupUpdateChecker();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 

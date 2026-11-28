@@ -15,7 +15,10 @@ public class DupeTabCompleter implements TabCompleter {
     public @Nullable List<String> onTabComplete(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String @NotNull [] strings) {
         List<String> completions = new ArrayList<>();
         for(int i = 0; i<DupeFunctions.maxDupeAmount((Player) commandSender); i++) {
-            completions.add(String.valueOf(i));
+            if (String.valueOf(i + 1).startsWith(strings[strings.length - 1])){
+                completions.add(String.valueOf(i + 1));
+            }
+
         }
         return completions;
     }
