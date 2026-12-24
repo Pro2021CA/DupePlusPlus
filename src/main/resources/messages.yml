@@ -14,6 +14,7 @@ blacklist:
   not-blacklisted: "<item> is not blacklisted!"
 
   added-enchants: "Added enchants of <item> to blacklist!"
+  no-enchants: "<item> does not have any enchantments!"
 
 dupe:
   blacklisted-item: "You can't dupe <item>"

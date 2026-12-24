@@ -18,18 +18,19 @@ public class DupeCommand implements CommandExecutor {
         if (commandSender instanceof Player p) {
 
 
-            // check whether the player can dupe again
+            // check whether the player can dupe
             if(isOnCooldown(p)){
-                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + getMessage("dupe.cooldown-message", 0, p.getInventory().getItemInMainHand(), 0)));
+                p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().getString("prefix") + getMessage("dupe.cooldown-message", 0, p.getInventory().getItemInMainHand(),  Math.toIntExact(remainingCooldown(p)))));
                 return true;
             }
 
             // check for arguments
-            Integer dupeamount;
-            if (strings.length == 0) {
-                dupeamount = 1;
-            } else {
-                dupeamount = Integer.parseInt(strings[0]);
+            int dupeamount = 1;
+            if (strings.length != 0) {
+                try{
+                    dupeamount = Integer.parseInt(strings[0]);
+                }catch(NumberFormatException ignore){}
+
             }
 
             // make sure player is holding something

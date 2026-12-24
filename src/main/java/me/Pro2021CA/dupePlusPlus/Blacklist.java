@@ -127,6 +127,10 @@ public class Blacklist implements CommandExecutor {
                         }
                     });
                 }
+                if(enchantments1.isEmpty()){
+                    p.sendMessage(MiniMessage.miniMessage().deserialize(DupePlusPlus.plugin.getConfig().get("prefix") + getMessage("blacklist.no-enchants", null, p.getInventory().getItemInMainHand(), null)));
+                    return true;
+                }
                 blacklistedenchants.add(enchantments1);
                 DupeFunctions.getConfig().set("blacklisted enchants", blacklistedenchants);
                 DupeFunctions.save();

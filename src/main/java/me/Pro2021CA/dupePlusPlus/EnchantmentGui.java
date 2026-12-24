@@ -75,6 +75,9 @@ public class EnchantmentGui{
             if(blacklistedenchants.contains(enchantments1)){
                 return;
             }
+            if (enchantments1.isEmpty()){
+                return;
+            }
             blacklistedenchants.add(enchantments1);
             DupeFunctions.getConfig().set("blacklisted enchants", blacklistedenchants);
             DupeFunctions.save();
